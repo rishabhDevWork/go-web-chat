@@ -7,6 +7,7 @@ import (
 	"github.com/joho/godotenv"
 	"github.com/rishabhdevwork/go-web-chat/db"
 	"github.com/rishabhdevwork/go-web-chat/internal/user"
+	"github.com/rishabhdevwork/go-web-chat/internal/ws"
 	"github.com/rishabhdevwork/go-web-chat/router"
 )
 
@@ -33,5 +34,9 @@ func main() {
 	userService := user.NewService(userRep)
 	userHandler := user.NewHandler(userService)
 
-	router.InitRouter(userHandler)
+	hub := ws.NewHub()
+	wsHandler := ws.NewHandler(hub)
+	go hub.Run()
+
+	router.InitRouter(userHandler, wsHandler)
 }
