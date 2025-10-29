@@ -57,7 +57,7 @@ func (s *service) Login(c context.Context, req *LoginReq) (*LoginResp, error) {
 
 	user, err := s.repo.GetUserByEmail(ctx, req.EmailId)
 	if err != nil {
-		fmt.Printf("here++++ %v", err)
+
 		return &LoginResp{}, err
 	}
 
